@@ -2,25 +2,32 @@
 
 ## 1.Preparing your BSP and Building the SDK
 
-1. Before following the rest of this guide, make sure the BSP is built as described in the respective wikis
+1. Make sure the BSP is built as described in the respective meta-layer repository wiki page.
 
-2. Once the BSP is built the following command needs to be run in the BSP directory to allow IDE support:
+2. Adding IDE support:
 
 ```bash
 bitbake meta-ide-support
 ```
 
-3. Navigate to the BSP build directory and execute the following bitbake command to install the SDK. This will take a little while to complete.
+3. Install the SDK. This will take a little while to complete.
 
 
 ```bash
 bitbake <IMAGE> -c populate_sdk
 ```
+> This Yocto image is a custom Linux root filesystem tailored for embedded development on SOM's.`eg:- core-image-minimal`
 
-5. The `populate_sdk` command creates a `.sh` file in the `<BSP DIRECTORY>/build/tmp/deploy/sdk` directory. Execute the created script to install the SDK on the host machine:
+5. The `populate_sdk` command creates a `.sh` which you can find in the below location. Execute the created script to install the SDK on the host machine:
+
+| FILE          | LOCATION      |
+| ------------- | ------------- |
+| `Toolchain`     | `build/tmp/deploy/sdk` |
+
+6. Copy the sdk script to the machine you are trying to add the yocto plugin and run it.
 
 ```bash
-./<BSP DIRECTORY>/build/tmp/deploy/sdk/<TOOLCHAIN_NAME>
+./path/to/your/sdk_directory
 ```
 
 After the script starts it will ask for a directory to install the SDK to. Hit enter for the default location.
@@ -122,8 +129,8 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 2. Select **Standalone pre-built toolchain**.
 
 3. Set:
-   - **Your Toolchain Root Location**
-   - **Your Sysroots Location**
+   - **User Toolchain Root Location**
+   - **User Sysroots Location**
 
 4. Click **Apply and Close**.
 
