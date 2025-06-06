@@ -1,6 +1,6 @@
 
 
-## Preparing your BSP and Building the SDK
+## 1.Preparing your BSP and Building the SDK
 
 1. Before following the rest of this guide, make sure the BSP is built as described in the respective wikis
 
@@ -27,11 +27,11 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
 ---
 
-## Eclipse Setup
+## 2. Eclipse Setup
 
 
 
-### Steps:
+### 2.1 Steps:
 
 1. Download and install the Eclipse Installer:  
    [https://wiki.eclipse.org/Eclipse_Installer](https://wiki.eclipse.org/Eclipse_Installer)
@@ -54,20 +54,21 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
 ![Screenshot from 2025-06-06 10-13-47](https://github.com/user-attachments/assets/471571ce-a9e4-4929-840b-e8af8bfbb39d)
 
-9. Accept the user agreement
+9. **Accept** the user agreement
 
 ![image](https://github.com/user-attachments/assets/88edca7b-bca9-460d-84b6-30035e702376)
 
-> ⚠️ DO NOT launch Eclipse yet. Proceed to the next section.
+> ⚠️ DO NOT launch Eclipse yet. Proceed to the **next** section.
 
 ---
 
-## Sourcing the Environment and Setting up Eclipse
+## 3. Sourcing the Environment and Setting up Eclipse
 
 1. Source the SDK environment:
    ```bash
    source /opt/<DISTRO>/<SDK_VERSION>/<TOOLCHAIN>
    ```
+`Eg- source /opt/poky/3.1.17/environment-setup-aarch64-poky-linux`
 
 2. Launch Eclipse in the same terminal:
    ```bash
@@ -99,7 +100,7 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
 ---
 
-## Configure Yocto SDK in Eclipse
+## 4. Configure Yocto SDK in Eclipse
 
 1. Go to `Window -> Preferences -> Yocto Project SDK`.
     Select the Yocto Project SDK option on the left.
@@ -128,7 +129,7 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
 ---
 
-## Creating a Test Application
+## 5. Creating a Test Application
 
 1. Go to `File → New → Project → C/C++ Project`.
 
@@ -156,7 +157,7 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
 ---
 
-## Running an Application on Target Hardware
+## 6. Running an Application on Target Hardware
 
 1. Right-click the project → `Properties`.
 
@@ -191,7 +192,7 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
 ---
 
-## Example Output
+## 7. Example Output
 
 ```bash
 09:40:47 **** Build of configuration Debug for project test1 ****
