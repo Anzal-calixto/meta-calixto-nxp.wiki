@@ -4,7 +4,11 @@
 
 1. Make sure the BSP is built as described in the respective meta-layer repository wiki page.
 
-2. Adding IDE support:
+* [meta-calixto-nxp](https://github.com/eaglelinuxplatform/meta-calixto-nxp)
+* [meta-calixto-rz](https://github.com/eaglelinuxplatform/meta-calixto-rz)
+* [meta-calixto-ti](https://github.com/eaglelinuxplatform/meta-calixto-ti)
+
+2. Adding IDE support to BSP
 
 ```bash
 bitbake meta-ide-support
@@ -22,7 +26,7 @@ bitbake <IMAGE> -c populate_sdk
 
 | FILE          | LOCATION      |
 | ------------- | ------------- |
-| `Toolchain`     | `build/tmp/deploy/sdk` |
+| `Toolchain`     | `build_dir/tmp/deploy/sdk` |
 
 6. Copy the sdk script to the machine you are trying to add the yocto plugin and run it.
 
@@ -55,17 +59,19 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
 7. Choose **Eclipse IDE for C/C++ Developers** and click **Install**.
 
-<img src="https://github.com/user-attachments/assets/73844cb3-5714-4dde-99cf-57473d858d73" width="500"/>
+
+<br><img src="https://github.com/user-attachments/assets/73844cb3-5714-4dde-99cf-57473d858d73" width="600"/><br>
 
 
 8.Change the **Installation Folder** to a desired location if needed and then and click **Install**.
 
-<img src="https://github.com/user-attachments/assets/471571ce-a9e4-4929-840b-e8af8bfbb39d" width="500"/>
+<br><img src="https://github.com/user-attachments/assets/471571ce-a9e4-4929-840b-e8af8bfbb39d" width="600"/><br>
 
 
 9. **Accept** the user agreement
 
-<img src="https://github.com/user-attachments/assets/88edca7b-bca9-460d-84b6-30035e702376" width="500"/>
+
+<br><img src="https://github.com/user-attachments/assets/88edca7b-bca9-460d-84b6-30035e702376" width="600"/><br>
 
 > ⚠️ DO NOT launch Eclipse yet. Proceed to the **next** section.
 
@@ -86,25 +92,31 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
 3. Go to `Help -> Install New Software`.
 
-<img src="https://github.com/user-attachments/assets/36b23ac9-1358-4f6e-ae74-bb9ebfbf9922" width="500"/>
+
+<br><img src="https://github.com/user-attachments/assets/36b23ac9-1358-4f6e-ae74-bb9ebfbf9922" width="600"/><br>
 
 
 4. Add a new repository:
 
-<img src="https://github.com/user-attachments/assets/84f075cb-af38-4fb4-a4e5-692936769b35" width="500"/>
+
+<br><img src="https://github.com/user-attachments/assets/84f075cb-af38-4fb4-a4e5-692936769b35" width="600"/><br>
+
 
 5. The "Install" window will pop up and you want to click on ADD
 
-<img src="https://github.com/user-attachments/assets/9b931e16-c5a9-4bfb-9994-e4c297e9cd45" width="500"/>
+<br><img src="https://github.com/user-attachments/assets/9b931e16-c5a9-4bfb-9994-e4c297e9cd45" width="600"/><br>
 
    - **Name**: yocto_plugin
    - **Location**: http://downloads.yoctoproject.org/releases/eclipse-plugin/2.6.1/oxygen/
 
-<img src="https://github.com/user-attachments/assets/59c29127-0b77-4fb6-a6f2-3a499fa4344d" width="500"/>
+
+<br><img src="https://github.com/user-attachments/assets/59c29127-0b77-4fb6-a6f2-3a499fa4344d" width="600"/><br>
+
 
 5. Select and install all plugins. Restart Eclipse.
 
-<img src="https://github.com/user-attachments/assets/c7916a88-1edc-4729-824f-ecc570832914" width="500"/>
+
+<br><img src="https://github.com/user-attachments/assets/c7916a88-1edc-4729-824f-ecc570832914" width="600"/><br>
 
 
 ---
@@ -124,9 +136,11 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
     Click "Apply and Close" to save settings.
 
-<img src="https://github.com/user-attachments/assets/e8ebbe43-4be4-4953-bd9a-d268eb49366b" width="500"/><br>
 
-<img src="https://github.com/user-attachments/assets/98b2434e-56c6-4bdb-b471-3b603f44a004" width="500"/>
+<br><img src="https://github.com/user-attachments/assets/e8ebbe43-4be4-4953-bd9a-d268eb49366b" width="600"/><br>
+
+
+<br><img src="https://github.com/user-attachments/assets/98b2434e-56c6-4bdb-b471-3b603f44a004" width="600"/><br>
 
 
 
@@ -144,11 +158,13 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
 1. Go to `File → New → Project → C/C++ Project`.
 
-<img src="https://github.com/user-attachments/assets/f2eb0b8d-b189-4bb5-8ad1-3fd3334df550" width="500"/>
+
+<br><img src="https://github.com/user-attachments/assets/f2eb0b8d-b189-4bb5-8ad1-3fd3334df550" width="600"/><br>
+
 
 2. select the build system as C Managed Build
 
-<img src="https://github.com/user-attachments/assets/e26b1a90-15e9-430d-97ae-ad75313f0e53" width="500"/>
+<br><img src="https://github.com/user-attachments/assets/e26b1a90-15e9-430d-97ae-ad75313f0e53" width="600"/><br>
 
 
 2. Name it `test1`.
@@ -159,11 +175,14 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
 4. Click **Finish**.
 
-<img src="https://github.com/user-attachments/assets/3ef87d01-d953-49de-b30b-610bcde22ee6" width="500"/>
+
+<br><img src="https://github.com/user-attachments/assets/3ef87d01-d953-49de-b30b-610bcde22ee6" width="600"/><br>
+
 
 5. Setup the Project details
 
-<img src="https://github.com/user-attachments/assets/0313a33b-6bfa-4119-a601-4275c1ccdadf" width="500"/>
+
+<br><img src="https://github.com/user-attachments/assets/0313a33b-6bfa-4119-a601-4275c1ccdadf" width="600"/><br>
 
 
 ---
@@ -172,27 +191,36 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
 1. Right-click the project → `Properties`.
 
-<img src="https://github.com/user-attachments/assets/c647a189-ab48-4465-842a-e27a7c1f9f7d" width="500"/>
+
+<br><img src="https://github.com/user-attachments/assets/c647a189-ab48-4465-842a-e27a7c1f9f7d" width="600"/><br>
+
 
 2. Under `C/C++ Build → Settings`:
    - **GCC C Compiler → Command**: `${CC}`
 
-<img src="https://github.com/user-attachments/assets/8f9b1af2-30c8-4e7a-a9ae-bfa9c1b3b4fc" width="500"/>
+
+<br><img src="https://github.com/user-attachments/assets/8f9b1af2-30c8-4e7a-a9ae-bfa9c1b3b4fc" width="600"/><br>
+
 
    - **GCC C Linker → Command**: `${CC}`
    - **Command line pattern**:
      ```
      ${COMMAND} ${LDFLAGS} ${FLAGS} ${OUTPUT_FLAG} ${OUTPUT_PREFIX}${OUTPUT} ${INPUTS}
      ```
-<img src="https://github.com/user-attachments/assets/400ead0e-9665-497c-8587-248ebd577c69" width="500"/>
+
+<br><img src="https://github.com/user-attachments/assets/400ead0e-9665-497c-8587-248ebd577c69" width="600"/><br>
+
 
    - **GCC Assembler → Command**: `${AS}`
 
-<img src="https://github.com/user-attachments/assets/3ac0328f-1b9e-48ff-b4ec-18e805905d12" width="500"/>
+<br><img src="https://github.com/user-attachments/assets/3ac0328f-1b9e-48ff-b4ec-18e805905d12" width="600"/><br>
+
 
 3. Go to `Build Steps → Post-build steps → Command`:
 
-<img src="https://github.com/user-attachments/assets/d7c462ea-b8e4-4f9b-a6bd-8fdf65ab9927" width="500"/>
+
+<br><img src="https://github.com/user-attachments/assets/d7c462ea-b8e4-4f9b-a6bd-8fdf65ab9927" width="600"/><br>
+
 
 4. Make sure to change the ip address of the command to match the address of the target hardware.
    ```bash
