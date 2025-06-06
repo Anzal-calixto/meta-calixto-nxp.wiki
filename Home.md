@@ -1,0 +1,214 @@
+
+
+## Preparing your BSP and Building the SDK
+
+1. Before following the rest of this guide, make sure the BSP is built as described in the respective wikis
+
+2. Once the BSP is built the following command needs to be run in the BSP directory to allow IDE support:
+
+```bash
+bitbake meta-ide-support
+```
+
+3. Navigate to the BSP build directory and execute the following bitbake command to install the SDK. This will take a little while to complete.
+
+
+```bash
+bitbake <IMAGE> -c populate_sdk
+```
+
+5. The `populate_sdk` command creates a `.sh` file in the `<BSP DIRECTORY>/build/tmp/deploy/sdk` directory. Execute the created script to install the SDK on the host machine:
+
+```bash
+./<BSP DIRECTORY>/build/tmp/deploy/sdk/<TOOLCHAIN_NAME>
+```
+
+After the script starts it will ask for a directory to install the SDK to. Hit enter for the default location.
+
+---
+
+## Eclipse Setup
+
+
+
+### Steps:
+
+1. Download and install the Eclipse Installer:  
+   [https://wiki.eclipse.org/Eclipse_Installer](https://wiki.eclipse.org/Eclipse_Installer)
+
+2. Unpack the Eclipse Installer:
+   ```bash
+   tar -xvzf eclipse-inst-jre-linux64.tar.gz -C /<ECLIPSE DIRECTORY>/
+   ```
+
+3. Run the installer:
+   ```bash
+   ./eclipse-inst
+   ```
+
+7. Choose **Eclipse IDE for C/C++ Developers** and click **Install**.
+
+![Screenshot from 2025-06-06 10-13-24](https://github.com/user-attachments/assets/73844cb3-5714-4dde-99cf-57473d858d73)
+
+8.Change the **Installation Folder** to a desired location if needed and then and click **Install**.
+
+![Screenshot from 2025-06-06 10-13-47](https://github.com/user-attachments/assets/471571ce-a9e4-4929-840b-e8af8bfbb39d)
+
+9. Accept the user agreement
+
+![image](https://github.com/user-attachments/assets/88edca7b-bca9-460d-84b6-30035e702376)
+
+> ⚠️ DO NOT launch Eclipse yet. Proceed to the next section.
+
+---
+
+## Sourcing the Environment and Setting up Eclipse
+
+1. Source the SDK environment:
+   ```bash
+   source /opt/<DISTRO>/<SDK_VERSION>/<TOOLCHAIN>
+   ```
+
+2. Launch Eclipse in the same terminal:
+   ```bash
+   ./eclipse/cpp-25-23/eclipse/eclipse
+   ```
+
+3. Go to `Help -> Install New Software`.
+
+![Screenshot from 2025-06-06 10-15-59](https://github.com/user-attachments/assets/36b23ac9-1358-4f6e-ae74-bb9ebfbf9922)
+
+
+4. Add a new repository:
+
+![Screenshot from 2025-06-06 10-16-52](https://github.com/user-attachments/assets/84f075cb-af38-4fb4-a4e5-692936769b35)
+
+5. The "Install" window will pop up and you want to click on ADD
+
+![Screenshot from 2025-06-06 10-19-23](https://github.com/user-attachments/assets/9b931e16-c5a9-4bfb-9994-e4c297e9cd45)
+
+   - **Name**: yocto_plugin
+   - **Location**: http://downloads.yoctoproject.org/releases/eclipse-plugin/2.6.1/oxygen/
+
+![Screenshot from 2025-06-06 10-20-07](https://github.com/user-attachments/assets/59c29127-0b77-4fb6-a6f2-3a499fa4344d)
+
+5. Select and install all plugins. Restart Eclipse.
+
+![Screenshot from 2025-06-06 10-20-42](https://github.com/user-attachments/assets/c7916a88-1edc-4729-824f-ecc570832914)
+
+
+---
+
+## Configure Yocto SDK in Eclipse
+
+1. Go to `Window -> Preferences -> Yocto Project SDK`.
+    Select the Yocto Project SDK option on the left.
+
+    Under "Cross Compiler Options" select the radial button for "Standalone pre-built toolchain".
+
+    Set the "Toolchain Root Location" to the SDK you just installed: `/opt/<DISTRO>/<VERSION>/`
+
+    The "Target Architecture" field should automatically filled
+
+    Set the "Sysroots Location": `/opt/<DISTRO>/<VERSION>/sysroots`
+
+    Click "Apply and Close" to save settings.
+
+![Screenshot from 2025-06-06 10-22-08](https://github.com/user-attachments/assets/e8ebbe43-4be4-4953-bd9a-d268eb49366b)
+![Screenshot from 2025-06-06 10-22-42](https://github.com/user-attachments/assets/98b2434e-56c6-4bdb-b471-3b603f44a004)
+
+
+2. Select **Standalone pre-built toolchain**.
+
+3. Set:
+   - **Your Toolchain Root Location**
+   - **Your Sysroots Location**
+
+4. Click **Apply and Close**.
+
+---
+
+## Creating a Test Application
+
+1. Go to `File → New → Project → C/C++ Project`.
+
+![Screenshot from 2025-06-06 10-23-56](https://github.com/user-attachments/assets/f2eb0b8d-b189-4bb5-8ad1-3fd3334df550)
+
+2. select the build system as C Managed Build
+
+![Screenshot from 2025-06-06 10-24-39](https://github.com/user-attachments/assets/e26b1a90-15e9-430d-97ae-ad75313f0e53)
+
+
+2. Name it `test1`.
+
+3. Select:
+   - **Project type**: Hello World ANSI C Project
+   - **Toolchains**: Linux GCC
+
+4. Click **Finish**.
+
+![Screenshot from 2025-06-06 10-25-22](https://github.com/user-attachments/assets/3ef87d01-d953-49de-b30b-610bcde22ee6)
+
+5. Setup the Project details
+
+![Screenshot from 2025-06-06 10-26-11](https://github.com/user-attachments/assets/0313a33b-6bfa-4119-a601-4275c1ccdadf)
+
+
+---
+
+## Running an Application on Target Hardware
+
+1. Right-click the project → `Properties`.
+
+![Screenshot from 2025-06-06 10-29-40](https://github.com/user-attachments/assets/c647a189-ab48-4465-842a-e27a7c1f9f7d)
+
+2. Under `C/C++ Build → Settings`:
+   - **GCC C Compiler → Command**: `${CC}`
+
+![Screenshot from 2025-06-06 10-30-52](https://github.com/user-attachments/assets/8f9b1af2-30c8-4e7a-a9ae-bfa9c1b3b4fc)
+
+   - **GCC C Linker → Command**: `${CC}`
+   - **Command line pattern**:
+     ```
+     ${COMMAND} ${LDFLAGS} ${FLAGS} ${OUTPUT_FLAG} ${OUTPUT_PREFIX}${OUTPUT} ${INPUTS}
+     ```
+![Screenshot from 2025-06-06 10-31-20](https://github.com/user-attachments/assets/400ead0e-9665-497c-8587-248ebd577c69)
+
+   - **GCC Assembler → Command**: `${AS}`
+
+![Screenshot from 2025-06-06 10-31-39](https://github.com/user-attachments/assets/3ac0328f-1b9e-48ff-b4ec-18e805905d12)
+
+3. Go to `Build Steps → Post-build steps → Command`:
+
+![Screenshot from 2025-06-06 10-33-27](https://github.com/user-attachments/assets/d7c462ea-b8e4-4f9b-a6bd-8fdf65ab9927)
+
+4. Make sure to change the ip address of the command to match the address of the target hardware.
+   ```bash
+   scp ./test root@192.168.xx.xx:/home/root/. ;ssh root@192.168.xx.xx /home/root/test
+   ```
+
+5. Click **Apply and Close**.
+
+---
+
+## Example Output
+
+```bash
+09:40:47 **** Build of configuration Debug for project test1 ****
+make all 
+Building file: ../src/test1.c
+Invoking: GCC C Compiler
+arm-poky-linux-gnueabi-gcc  -march=armv7ve -mfpu=neon  -mfloat-abi=hard -mcpu=cortex-a7 --sysroot=/opt/fsl-imx-x11/4.9.11-1.0.0/sysroots/cortexa7hf-neon-poky-linux-gnueabi -O0 -g3 -Wall -c -fmessage-length=0 -MMD -MP -MF"src/test1.d" -MT"src/test1.o" -o "src/test1.o" "../src/test1.c"
+Finished building: ../src/test1.c
+
+Building target: test1
+Invoking: GCC C Linker
+arm-poky-linux-gnueabi-gcc  -march=armv7ve -mfpu=neon  -mfloat-abi=hard -mcpu=cortex-a7 --sysroot=/opt/fsl-imx-x11/4.9.11-1.0.0/sysroots/cortexa7hf-neon-poky-linux-gnueabi -Wl,-O1 -Wl,--hash-style=gnu -Wl,--as-needed  -o "test1"  ./src/test1.o   
+Finished building target: test1
+
+make --no-print-directory post-build
+scp ./test1 root@192.168.1.11:/home/root/. ;ssh root@192.168.1.11 /home/root/test1
+!!!Hello World!!!
+
+09:40:48 Build Finished. 0 errors, 0 warnings. (took 1s.104ms)
+```
