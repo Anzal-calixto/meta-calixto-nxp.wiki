@@ -44,31 +44,37 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
 ### 2.1 Steps:
 
-1. Download and install the Eclipse Installer:  
-   [https://wiki.eclipse.org/Eclipse_Installer](https://wiki.eclipse.org/Eclipse_Installer)
+1. Download and install the Eclipse Installer 2025-03:  
+   [https://wiki.eclipse.org/Eclipse_Installer_2025-03](https://www.eclipse.org/downloads/packages/release/2025-03/r)
 
-2. Unpack the Eclipse Installer:
+2. Create a directory to extract the files
+
    ```bash
-   tar -xvzf eclipse-inst-jre-linux64.tar.gz -C /<ECLIPSE DIRECTORY>/
+   mkdir eclipse_directory
    ```
 
-3. Run the installer:
+3. Unpack the Eclipse Installer:
+   ```bash
+   tar -xvzf eclipse-inst-jre-linux64.tar.gz -C /eclipse_directory
+   ```
+
+4. Run the installer:
    ```bash
    ./eclipse-inst
    ```
 
-7. Choose **Eclipse IDE for C/C++ Developers** and click **Install**.
+5. Choose **Eclipse IDE for C/C++ Developers** and click **Install**.
 
 
 <br><img src="https://github.com/user-attachments/assets/73844cb3-5714-4dde-99cf-57473d858d73" width="600"/><br>
 
 
-8.Change the **Installation Folder** to a desired location if needed and then and click **Install**.
+6.Change the **Installation Folder** to a desired location if needed and then and click **Install**.
 
 <br><img src="https://github.com/user-attachments/assets/471571ce-a9e4-4929-840b-e8af8bfbb39d" width="600"/><br>
 
 
-9. **Accept** the user agreement
+7. **Accept** the user agreement
 
 
 <br><img src="https://github.com/user-attachments/assets/88edca7b-bca9-460d-84b6-30035e702376" width="600"/><br>
