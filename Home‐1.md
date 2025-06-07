@@ -11,6 +11,6 @@ Calixto products support integration with the following versions of Eclipse:
 - [eclipse_v2025](https://github.com/Anzal-calixto/meta-calixto-nxp/wiki)
 
       
-Visit the website to explore more about our products and solutions: 
+Explore our website for detailed information on our products and solutions: 
 - [Calixto Systems](https://www.calixtosystems.com)
 
