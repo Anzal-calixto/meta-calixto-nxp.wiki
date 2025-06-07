@@ -1,59 +1,95 @@
 
+# Setting up Eclipse 2025
 
-## 1.Preparing your BSP and Building the SDK
+This Guide assumes that you have already built the BSP.
 
-1. Make sure the BSP is built as described in the respective meta-layer repository wiki page.
+> ⚠️ Make sure the BSP is built as described in the respective meta-layer repository wiki page.
+>
+> * [meta-calixto-nxp](https://github.com/eaglelinuxplatform/meta-calixto-nxp)
+> * [meta-calixto-rz](https://github.com/eaglelinuxplatform/meta-calixto-rz)
+> * [meta-calixto-ti](https://github.com/eaglelinuxplatform/meta-calixto-ti)
 
-* [meta-calixto-nxp](https://github.com/eaglelinuxplatform/meta-calixto-nxp)
-* [meta-calixto-rz](https://github.com/eaglelinuxplatform/meta-calixto-rz)
-* [meta-calixto-ti](https://github.com/eaglelinuxplatform/meta-calixto-ti)
+## 1.Generation of SDK
 
-2. Adding IDE support to BSP
+1.1. Adding IDE support to BSP
 
 ```bash
 bitbake meta-ide-support
 ```
 
-3. Generate the SDK.
-
+1.2. Generate the SDK.
 
 ```bash
 bitbake <IMAGE> -c populate_sdk
 ```
 > This Yocto image is a custom Linux root filesystem tailored for embedded development on SOM's.`eg:- core-image-minimal`
 
-5. The `populate_sdk` command creates a `.sh` which you can find in the below location. Execute the created script to install the SDK on the host machine:
+1.3. The `populate_sdk` command creates a `.sh` which you can find in the `build_dir/tmp/deploy/sdk` location.
 
-| FILE          | LOCATION      |
-| ------------- | ------------- |
-| `Toolchain`     | `build_dir/tmp/deploy/sdk` |
+> `fsl-imx-xwayland-glibc-x86_64-calixto-image-full-armv8a-imx-93-calixto-versa-toolchain-6.6-nanbield.host.manifest`
 
-6. Copy the sdk script to the machine you are trying to add the yocto plugin and run it.
+> `fsl-imx-xwayland-glibc-x86_64-calixto-image-full-armv8a-imx-93-calixto-versa-toolchain-6.6-nanbield-host.spdx.tar.zst`
 
-```bash
-./path/to/your/sdk_directory
+> `fsl-imx-xwayland-glibc-x86_64-calixto-image-full-armv8a-imx-93-calixto-versa-toolchain-6.6-nanbield.sh`
+
+> `fsl-imx-xwayland-glibc-x86_64-calixto-image-full-armv8a-imx-93-calixto-versa-toolchain-6.6-nanbield.target.manifest`
+
+> `fsl-imx-xwayland-glibc-x86_64-calixto-image-full-armv8a-imx-93-calixto-versa-toolchain-6.6-nanbield-target.spdx.tar.zst`
+
+> `fsl-imx-xwayland-glibc-x86_64-calixto-image-full-armv8a-imx-93-calixto-versa-toolchain-6.6-nanbield.testdata.json`
+
+
+## 2. SDK Installation on Host Machine
+> [!NOTE] 
+Assuming you are trying to install on a different development machine.
+
+2.1. Archive the SDK directory on the machine that yocto is built to transfer it to a different machine
+
+```
+cd build_dir/tmp/deploy/sdk
+```
+```
+tar -cvf sdk.tar ./*
+```
+2.2. Transfer the `sdk.tar` to your development machine and extract it.
+
+```
+# on your development machine
+mkdir sdk_dir && cd sdk_dir
+
+```
+```
+tar -xvf sdk.tar .
 ```
 
-After the script starts it will ask for a directory to install the SDK to. Hit enter for the default location.
+2.3. Run the script.
+
+```bash
+./<sdk_installation_script>.sh
+```
+
+> if you are trying to install the sdk on the same machine you can directly execute the `.sh` script from the directory `/build/tmp/deploy/sdk` and continue by following further steps
+
+2.4 After the script starts it will ask for a directory to install the SDK to. Hit enter for the default location.
 
 ---
 
-## 2. Eclipse Setup
+## 3. Install Eclipse on Host machine
 
 
 
-### 2.1 Steps:
+### Steps:
 
-1. Download and install the Eclipse Installer 2025-03:  
+3.1. Download and install the Eclipse Installer 2025-03:  
    [https://wiki.eclipse.org/Eclipse_Installer_2025-03](https://www.eclipse.org/downloads/packages/release/2025-03/r)
 
-2. Create a directory to extract the files
+3.2. Create a directory to extract the files
 
    ```bash
    mkdir eclipse_directory
    ```
 
-3. Unpack the Eclipse Installer:
+3.3 Unpack the Eclipse Installer:
    ```bash
    tar -xvzf eclipse-inst-jre-linux64.tar.gz -C /eclipse_directory
    ```
@@ -83,7 +119,7 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
 ---
 
-## 3. Sourcing the Environment and Setting up Eclipse
+## 3. Configure Eclipse for the Yocto setup
 
 1. Source the SDK environment:
    ```bash
@@ -160,7 +196,7 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
 ---
 
-## 5. Creating a Test Application
+## 5. Create Sample Project
 
 1. Go to `File → New → Project → C/C++ Project`.
 
@@ -193,7 +229,7 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
 ---
 
-## 6. Running an Application on Target Hardware
+## 6. Configure Project for the target
 
 1. Right-click the project → `Properties`.
 
@@ -221,23 +257,31 @@ After the script starts it will ask for a directory to install the SDK to. Hit e
 
 <br><img src="https://github.com/user-attachments/assets/3ac0328f-1b9e-48ff-b4ec-18e805905d12" width="600"/><br>
 
+## 7. Push the compiled binary to target
 
-3. Go to `Build Steps → Post-build steps → Command`:
+ 7.1 Go to `Build Steps → Post-build steps → Command`:
 
 
 <br><img src="https://github.com/user-attachments/assets/d7c462ea-b8e4-4f9b-a6bd-8fdf65ab9927" width="600"/><br>
 
 
-4. Make sure to change the ip address of the command to match the address of the target hardware.
+ 7.2. Make sure to change the ip address of the command to match the address of the target hardware.
    ```bash
    scp ./test root@192.168.xx.xx:/home/root/. ;ssh root@192.168.xx.xx /home/root/test
    ```
 
-5. Click **Apply and Close**.
+ 7.3 Click **Apply and Close**.
 
 ---
 
-## 7. Example Output
+## 8. Build/Compile the project
+
+<br><img src="https://github.com/user-attachments/assets/da395cfb-a9ed-422b-8f23-ca843b337bf3" width="600"/><br>
+
+> 1. click the hammer to build the project
+> 2. If build is completed succesfully such an output will appear
+
+## 9. Example Output
 
 ```bash
 09:40:47 **** Build of configuration Debug for project test1 ****
